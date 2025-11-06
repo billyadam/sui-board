@@ -1,9 +1,9 @@
 [package]
-name = "counter"
+name = "announcement_board"
 version = "0.0.1"
 edition = "2024.beta"
 
 [dependencies]
 
 [addresses]
-counter = "0x0"
+board = "0x0"

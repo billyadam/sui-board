@@ -1,13 +1,13 @@
 ---
 compiled_package_info:
-  package_name: counter
+  package_name: announcement_board
   address_alias_instantiation:
+    board: "0000000000000000000000000000000000000000000000000000000000000000"
     bridge: 000000000000000000000000000000000000000000000000000000000000000b
-    counter: "0000000000000000000000000000000000000000000000000000000000000000"
     std: "0000000000000000000000000000000000000000000000000000000000000001"
     sui: "0000000000000000000000000000000000000000000000000000000000000002"
     sui_system: "0000000000000000000000000000000000000000000000000000000000000003"
-  source_digest: B79E79E94C9119DC952C963167F51E099E69897FE57F3A15E48A03F6F7A5F541
+  source_digest: E932917AA2ABDC82ABE1D51E74E3CCB8437A6ADEE18995FFEEED170146BA03EF
   build_flags:
     dev_mode: false
     test_mode: false
@@ -35,7 +35,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: d75fae3aa7fa3545b5803980a1e0c965b8bbf48e
               subdir: crates/sui-framework/packages/bridge
           subst: ~
           digest: ~
@@ -45,7 +45,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: d75fae3aa7fa3545b5803980a1e0c965b8bbf48e
               subdir: crates/sui-framework/packages/move-stdlib
           subst: ~
           digest: ~
@@ -55,7 +55,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: d75fae3aa7fa3545b5803980a1e0c965b8bbf48e
               subdir: crates/sui-framework/packages/sui-framework
           subst: ~
           digest: ~
@@ -65,7 +65,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: d75fae3aa7fa3545b5803980a1e0c965b8bbf48e
               subdir: crates/sui-framework/packages/sui-system
           subst: ~
           digest: ~

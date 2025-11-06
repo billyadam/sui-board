@@ -34,12 +34,12 @@ export function Counter({ id }: { id: string }) {
     if (method === "reset") {
       tx.moveCall({
         arguments: [tx.object(id), tx.pure.u64(0)],
-        target: `${counterPackageId}::counter::set_value`,
+        target: `${counterPackageId}::board::set_value`,
       });
     } else {
       tx.moveCall({
         arguments: [tx.object(id)],
-        target: `${counterPackageId}::counter::increment`,
+        target: `${counterPackageId}::board::increment`,
       });
     }
 

@@ -2,8 +2,8 @@ import { ConnectButton, useCurrentAccount } from "@mysten/dapp-kit";
 import { isValidSuiObjectId } from "@mysten/sui/utils";
 import { Box, Container, Flex, Heading } from "@radix-ui/themes";
 import { useState } from "react";
-import { Counter } from "./Counter";
-import { CreateCounter } from "./CreateCounter";
+import { Board } from "./Board";
+import { CreateBoard } from "./CreateBoard";
 
 function App() {
   const currentAccount = useCurrentAccount();
@@ -24,7 +24,7 @@ function App() {
         }}
       >
         <Box>
-          <Heading>dApp Starter Template</Heading>
+          <Heading>Announcement Board</Heading>
         </Box>
 
         <Box>
@@ -39,16 +39,15 @@ function App() {
           style={{ background: "var(--gray-a2)", minHeight: 500 }}
         >
           {currentAccount ? (
-            counterId ? (
-              <Counter id={counterId} />
-            ) : (
-              <CreateCounter
-                onCreated={(id) => {
-                  window.location.hash = id;
-                  setCounter(id);
+            <div>
+              <CreateBoard 
+                onCreated ={() => {
+                  console.log("sukses")
                 }}
               />
-            )
+
+              <p>Ini board disini</p>
+            </div>
           ) : (
             <Heading>Please connect your wallet</Heading>
           )}
