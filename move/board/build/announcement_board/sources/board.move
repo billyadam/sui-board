@@ -14,6 +14,14 @@ module board::board {
     message: String,
   }
 
+  public fun create(ctx: &mut TxContext) {
+    transfer::share_object(Board {
+      id: object::new(ctx),
+      name: "Hhdskfsf",
+      messages: vector::empty<Message>()
+    })
+  }
+
   public fun create_board(name: String, ctx: &mut TxContext) {
     transfer::share_object(Board {
       id: object::new(ctx),
