@@ -22,17 +22,16 @@ module board::board {
     })
   }
 
-  public fun post_messagge(
-    ctx: &mut TxContext,
-    owner: address,
+  public fun post_message(
     display_name: String,
     message: String,
-    board: &mut Board) {
+    board: &mut Board,
+    ctx: &mut TxContext) {
 
     let new_msg = Message{
       id: object::new(ctx),
       display_name: display_name,
-      owner: owner,
+      owner: ctx.sender(),
       message: message
     };
     board.messages.push_back(new_msg);

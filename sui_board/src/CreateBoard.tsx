@@ -68,16 +68,6 @@ export function CreateBoard({
       </Button>
 
 
-      <Button
-        size="3"
-        onClick={() => {
-          create(boardName);
-        }}
-        disabled={isSuccess || isPending}
-      >
-        {isSuccess || isPending ? <ClipLoader size={20} /> : "Join Board"}
-      </Button>
-
     </Container>
   );
 }

@@ -11,7 +11,7 @@ import { useNetworkVariable } from "./networkConfig";
 import { useState } from "react";
 import ClipLoader from "react-spinners/ClipLoader";
 
-export function Counter({ id }: { id: string }) {
+export function Board({ id }: { id: string }) {
   const counterPackageId = useNetworkVariable("counterPackageId");
   const suiClient = useSuiClient();
   const currentAccount = useCurrentAccount();
@@ -67,32 +67,25 @@ export function Counter({ id }: { id: string }) {
   const ownedByCurrentAccount =
     getCounterFields(data.data)?.owner === currentAccount?.address;
 
+  let messages = getCounterFields(data.data)?.messages
+  // console.log(messages[0].fields.message)
+
   return (
     <>
-      <Heading size="3">Counter {id}</Heading>
+      <Heading size="4">Board ID {id}</Heading>
 
       <Flex direction="column" gap="2">
-        <Text>Count: {getCounterFields(data.data)?.value}</Text>
-        <Flex direction="row" gap="2">
-          <Button
-            onClick={() => executeMoveCall("increment")}
-            disabled={waitingForTxn !== ""}
-          >
-            {waitingForTxn === "increment" ? (
-              <ClipLoader size={20} />
-            ) : (
-              "Increment"
-            )}
-          </Button>
-          {ownedByCurrentAccount ? (
-            <Button
-              onClick={() => executeMoveCall("reset")}
-              disabled={waitingForTxn !== ""}
-            >
-              {waitingForTxn === "reset" ? <ClipLoader size={20} /> : "Reset"}
-            </Button>
-          ) : null}
-        </Flex>
+        <Heading size="8">Board Name: {getCounterFields(data.data)?.name}</Heading>
+
+        <ul>
+          {messages.map((message) => (
+            <li> 
+              <h4>{message.fields.display_name}: </h4>
+              <p>{message.fields.message}</p>
+            </li>
+          ))}
+        </ul>
+
       </Flex>
     </>
   );
@@ -102,5 +95,6 @@ function getCounterFields(data: SuiObjectData) {
     return null;
   }
 
-  return data.content.fields as { value: number; owner: string };
+  console.log(data.content.fields)
+  return data.content.fields as { name: string; owner: string; messages: Array<any> };
 }
